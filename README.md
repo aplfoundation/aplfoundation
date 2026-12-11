@@ -1,2 +1,0 @@
-# aplfoundation
-aplfoundation
