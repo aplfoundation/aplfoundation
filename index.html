@@ -62,7 +62,6 @@
       flex-shrink: 0;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -94,7 +93,6 @@
     .btn-sm { padding: 7px 12px; font-size: 12.5px; }
     .btn-xs { padding: 4px 8px; font-size: 11.5px; }
 
-    /* Form Controls */
     .form-group {
       display: flex;
       flex-direction: column;
@@ -121,7 +119,6 @@
       box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
     }
 
-    /* Cards & Boxes */
     .card {
       background: var(--surface);
       border-radius: var(--radius-lg);
@@ -157,7 +154,6 @@
       margin-top: 10px;
     }
 
-    /* Clean Login Screen (zero username/password hints) */
     .login-screen {
       min-height: 100vh;
       background: linear-gradient(155deg, #0b331c 0%, #14532d 55%, #092414 100%);
@@ -200,7 +196,6 @@
       box-shadow: 0 2px 6px rgba(20, 83, 45, 0.25);
     }
 
-    /* Header & Year Bar */
     .app-header {
       background: linear-gradient(135deg, #0b311b 0%, #14532d 100%);
       color: #fff;
@@ -306,7 +301,6 @@
       cursor: pointer;
     }
 
-    /* Global Universal Search Bar */
     .global-search-bar-wrap {
       background: #0f3d22;
       padding: 10px 14px 4px;
@@ -368,7 +362,6 @@
     }
     .search-hit-item:hover { background: #dcfce7; }
 
-    /* Navigation Tabs */
     .nav-tabs {
       display: flex;
       gap: 6px;
@@ -399,7 +392,6 @@
       flex: 1;
     }
 
-    /* 5-Second Mandatory Gmail Countdown Warning Banner */
     .gmail-lock-banner {
       background: linear-gradient(135deg, #991b1b, #b91c1c);
       color: #ffffff;
@@ -424,7 +416,6 @@
       white-space: nowrap;
     }
 
-    /* Two Separate Blank Quick-Verification Boxes */
     .dual-verify-boxes-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -466,7 +457,6 @@
       flex-wrap: wrap;
     }
 
-    /* Running Month Card */
     .running-month-card {
       background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 65%, #fefce8 100%);
       border: 2px solid #16a34a;
@@ -488,7 +478,6 @@
       padding: 9px 10px;
     }
 
-    /* 2x2 Quadrant Master Card */
     .quadrant-master-card {
       background: #ffffff;
       border-radius: 20px;
@@ -549,7 +538,6 @@
       flex-wrap: wrap;
     }
 
-    /* Multi-month Checkbox Grid */
     .month-check-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
@@ -576,7 +564,6 @@
       color: #14532d;
     }
 
-    /* Member Directory Cards */
     .member-dir-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -598,7 +585,6 @@
       background: #f0fdf4;
     }
 
-    /* Year Cards Grid */
     .year-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
@@ -619,7 +605,6 @@
       border-color: var(--primary);
     }
 
-    /* Single-Line-Per-Month Verification Ledger */
     .ledger-row {
       display: grid;
       grid-template-columns: 80px 1.25fr 1.25fr;
@@ -648,7 +633,6 @@
       .quad-value { font-size: 18px; }
     }
 
-    /* Badges & Checkmark Toggles */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -699,7 +683,6 @@
       box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
     }
 
-    /* Complaint Cards */
     .complaint-item-card {
       background: #fffbeb;
       border: 1.5px solid #fcd34d;
@@ -712,7 +695,6 @@
       border-color: #86efac;
     }
 
-    /* Photo Grid */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -734,7 +716,6 @@
       background: #f1f5f9;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -756,7 +737,6 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    /* Tables */
     .data-table {
       width: 100%;
       border-collapse: collapse;
@@ -776,7 +756,6 @@
     }
     .data-table tr:nth-child(even) td { background: #f9fafb; }
 
-    /* Toast */
     #toastBox {
       position: fixed;
       bottom: 18px;
@@ -793,7 +772,6 @@
       display: none;
     }
 
-    /* Print */
     @media print {
       body { background: #fff !important; }
       #appRoot > *:not(#pdfModalBackdrop) { display: none !important; }
@@ -839,7 +817,6 @@
         "september", "october", "november", "december"
       ];
 
-      // Exact 21 Members in serial order 1 to 21 from the sheet
       const ROSTER_21 = [
         "Saki",
         "Nirjon",
@@ -961,7 +938,6 @@
         return "none";
       }
 
-      // Zero estimated rates: everything starts at ৳0 and unverified until Admin decides & verifies
       function defaultState() {
         const cal = getCurrentCalendarInfo();
         const baseYears = [2025, 2026];
@@ -1144,25 +1120,28 @@
       let gmailRedirectInterval = null;
       let gmailRedirectSecondsLeft = 0;
       let syncStatus = {
-        mode: "connecting", // "live" | "local" | "connecting"
+        mode: "connecting",
         label: "🔄 লাইভ সিঙ্ক চালু হচ্ছে..."
       };
       let isApplyingCloudSnapshot = false;
 
-      // Firebase Firestore configuration for projectId "aplfoundation"
-      // Replace apiKey and appId with the full values from your Firebase Web App snippet
       const FIREBASE_CONFIG = {
-        apiKey: "REPLACE_WITH_FULL_API_KEY_FROM_CONSOLE",
-        authDomain: "aplfoundation.firebaseapp.com",
-        projectId: "aplfoundation",
-        storageBucket: "aplfoundation.appspot.com",
+        apiKey: "AIzaSyC1UnoWuVhajWpuEB2ovqqjWNOfJjziyQA",
+        authDomain: "aplf0undation.firebaseapp.com",
+        projectId: "aplf0undation",
+        storageBucket: "aplf0undation.firebasestorage.app",
         messagingSenderId: "298660741088",
-        appId: "REPLACE_WITH_FULL_APP_ID_FROM_CONSOLE"
+        appId: "1:298660741088:web:fcaf1457e4893e3ca03585",
+        measurementId: "G-H71BD9L7EK"
       };
 
-      const hasCompleteFirebaseConfig =
+      const hasCompleteFirebaseConfig = Boolean(
+        FIREBASE_CONFIG.apiKey &&
+        FIREBASE_CONFIG.projectId &&
+        FIREBASE_CONFIG.appId &&
         !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_") &&
-        !FIREBASE_CONFIG.appId.startsWith("REPLACE_");
+        !FIREBASE_CONFIG.appId.startsWith("REPLACE_")
+      );
 
       let firestoreBridge = {
         db: null,
@@ -1177,6 +1156,24 @@
         el.className = "sync-status-badge" + (syncStatus.mode === "live" ? "" : " offline");
       }
 
+      function buildSharedPayload() {
+        return {
+          admin: state.admin,
+          years: state.years,
+          activeYear: state.activeYear,
+          openingFund: state.openingFund,
+          schedules: state.schedules,
+          monthlySubmissions: state.monthlySubmissions,
+          fineLedger: state.fineLedger,
+          complaints: state.complaints,
+          members: state.members,
+          investments: state.investments,
+          customTabs: state.customTabs,
+          paperPhotos: state.paperPhotos,
+          updatedAtMs: Date.now()
+        };
+      }
+
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1185,15 +1182,7 @@
         }
 
         if (!isApplyingCloudSnapshot && firestoreBridge.db && firestoreBridge.docRef && firestoreBridge.setDoc) {
-          // Persist shared application state to Firestore while keeping per-browser session local
-          const sharedPayload = Object.assign({}, state, {
-            session: {
-              loggedIn: false,
-              role: "admin",
-              memberId: null
-            },
-            updatedAtMs: Date.now()
-          });
+          const sharedPayload = buildSharedPayload();
           firestoreBridge.setDoc(firestoreBridge.docRef, sharedPayload, { merge: false })
             .then(() => {
               syncStatus = { mode: "live", label: "🟢 লাইভ ক্লাউড সিঙ্ক সক্রিয়" };
@@ -1226,6 +1215,35 @@
           return null;
         }
       }
+
+      window.__APL_FIREBASE_BRIDGE__ = {
+        config: FIREBASE_CONFIG,
+        hasCompleteConfig: hasCompleteFirebaseConfig,
+        registerFirestore: function (db, docRef, setDocFn) {
+          firestoreBridge.db = db;
+          firestoreBridge.docRef = docRef;
+          firestoreBridge.setDoc = setDocFn;
+        },
+        setSyncStatus: function (mode, label) {
+          syncStatus = { mode, label };
+          updateSyncBadgeDOM();
+        },
+        getSharedSnapshot: function () {
+          return buildSharedPayload();
+        },
+        applyCloudData: function (cloudData) {
+          const hydrated = normalizeCloudState(cloudData);
+          if (!hydrated) return;
+          isApplyingCloudSnapshot = true;
+          state = hydrated;
+          state.years.forEach(y => ensureYearStructures(y));
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+          render();
+          isApplyingCloudSnapshot = false;
+        }
+      };
 
       function isMemberClosed(mem) {
         if (!mem) return false;
@@ -1405,7 +1423,6 @@
         };
       }
 
-      /* ================= 5-SECOND MANDATORY GMAIL ENFORCER ================= */
       function clearGmailCountdown() {
         if (gmailRedirectInterval) {
           clearInterval(gmailRedirectInterval);
@@ -1501,7 +1518,6 @@
         return "mailto:?bcc=" + encodeURIComponent(bccList) + "&subject=" + subject + "&body=" + body;
       }
 
-      /* ================= DEFENSIVE RENDER ENGINE ================= */
       function captureFocusedInputState() {
         const active = document.activeElement;
         if (!active || !active.id) return null;
@@ -1590,7 +1606,6 @@
         }
       }
 
-      /* ================= 1. CLEAN PASSWORD-FREE LOGIN SCREEN ================= */
       function renderLoginScreen() {
         return `
           <div class="login-screen">
@@ -1626,7 +1641,6 @@
         `;
       }
 
-      /* ================= 6. UNIVERSAL SEARCH BAR ================= */
       function buildUniversalSearchHits(rawQuery, isAdmin) {
         const q = String(rawQuery || "").trim().toLowerCase();
         const qNorm = fromBnDigits(q);
@@ -1779,7 +1793,6 @@
         `;
       }
 
-      /* ================= HEADER & YEAR BAR ================= */
       function renderHeader(isAdmin) {
         const currentMember = !isAdmin
           ? state.members.find(m => m.id === state.session.memberId)
@@ -1847,7 +1860,6 @@
         `;
       }
 
-      /* ================= NAVIGATION TABS ================= */
       function renderNavTabs(isAdmin) {
         if (!isAdmin) {
           const mTabs = [
@@ -1890,7 +1902,6 @@
         `;
       }
 
-      /* ================= RUNNING MONTH DATABASE & 5th-20th CYCLE ================= */
       function renderRunningMonthDatabaseCard(isAdmin, currentMember) {
         const cal = getCurrentCalendarInfo();
         const y = cal.year;
@@ -2019,7 +2030,6 @@
         `;
       }
 
-      /* ================= 2x2 QUADRANT MASTER CARD ================= */
       function renderQuadrantMasterCard(isAdmin) {
         const s = computeFinancialSummary();
         const activeCount = getActiveMembers().length;
@@ -2063,7 +2073,6 @@
         `;
       }
 
-      /* ================= FINE LEDGER COPY LOG ================= */
       function renderFineLedgerCard(filterMemberId) {
         const rows = (state.fineLedger || []).filter(item => !filterMemberId || item.memberId === filterMemberId);
         return `
@@ -2104,7 +2113,6 @@
         `;
       }
 
-      /* ================= MULTI-MONTH RATE ASSIGNER (ADMIN ONLY) ================= */
       function renderMultiMonthRateAssignerBlock() {
         const y = state.activeYear;
         ensureYearStructures(y);
@@ -2182,7 +2190,6 @@
         `;
       }
 
-      /* ================= ADMIN TAB ROUTER ================= */
       function renderAdminContent() {
         const tab = state.ui.activeTab;
 
@@ -2211,7 +2218,6 @@
         }
       }
 
-      /* ================= TAB 1: ADMIN DASHBOARD ================= */
       function renderAdminDashboard() {
         const cal = getCurrentCalendarInfo();
         const activeMembers = getActiveMembers();
@@ -2241,7 +2247,6 @@
         `;
       }
 
-      /* ================= TAB 2: DUAL BLANK VERIFICATION BOXES + BULK MARKING ================= */
       function renderMemberMonthlyMarkingTab() {
         const y = state.activeYear;
         const mIdx = Number(state.ui.markingMonthIdx || 0);
@@ -2276,9 +2281,7 @@
               <button type="button" class="btn btn-outline btn-xs" data-tab="dashboard">⚙️ হার নির্ধারণ</button>
             </div>
 
-            <!-- TWO SEPARATE BLANK QUICK-VERIFICATION BOXES -->
             <div class="dual-verify-boxes-grid" id="secDualVerifyBoxes">
-              <!-- Box 1: Subscription Quick-Verify Blank Box -->
               <div class="blank-verify-box">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
                   <span style="font-size:14px;font-weight:900;color:#14532d;">💰 চাঁদা যাচাই (নাম লিখুন)</span>
@@ -2318,7 +2321,6 @@
                 ` : ""}
               </div>
 
-              <!-- Box 2: Fine Quick-Verify Blank Box -->
               <div class="blank-verify-box fine-box">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
                   <span style="font-size:14px;font-weight:900;color:#92400e;">⚖️ ফাইন যাচাই (নাম লিখুন)</span>
@@ -2432,7 +2434,6 @@
         `;
       }
 
-      /* ================= TAB 3: MEMBER DIRECTORY (ADMIN & READ-ONLY MEMBER TRANSPARENCY) ================= */
       function renderMemberDirectoryTab(isAdmin) {
         const selectedMemId = state.ui.selectedMemberIdForDir;
         if (selectedMemId) {
@@ -2517,7 +2518,6 @@
         `;
       }
 
-      /* ================= TWO-STAGE MEMBER INSPECTION VIEW (NO RULEBOOK BOX) ================= */
       function renderMemberInspectionView(mem, isAdmin) {
         const t = computeMemberTotals(mem);
         const selectedYear = state.ui.selectedYearForMemberView;
@@ -2581,7 +2581,6 @@
                     `;
                   }
 
-                  // Read-only verified display for members
                   const subBadge = rec.subStatus === "paid"
                     ? `<span class="badge badge-paid">✓ পরিশোধিত (${formatTaka(sa)})</span>`
                     : rec.subStatus === "due"
@@ -2664,7 +2663,6 @@
         `;
       }
 
-      /* ================= TAB 4: ADMIN-ONLY COMPLAINT BOX ================= */
       function renderAdminComplaintBoxTab() {
         const list = state.complaints || [];
         const pendingCount = list.filter(c => c.status !== "resolved").length;
@@ -2721,7 +2719,6 @@
         `;
       }
 
-      /* ================= TAB 5: ACCOUNT CLOSING (30% RESERVE + ARCHIVE) ================= */
       function renderAccountClosingTab() {
         const activeMembers = getActiveMembers();
         const closedMembers = getClosedMembers();
@@ -2818,7 +2815,6 @@
         `;
       }
 
-      /* ================= TAB 6: INVESTMENTS, PHOTO ARCHIVE, GMAIL & SETTINGS ================= */
       function renderInvestmentsAndArchiveTab() {
         const cal = getCurrentCalendarInfo();
         const activeWithEmail = getActiveMembers().filter(m => m.email && m.email.trim());
@@ -2982,7 +2978,6 @@
         `;
       }
 
-      /* ================= PAPER ARCHIVE (2025+) ================= */
       function renderPhotoArchiveTab(isAdmin) {
         const filterYear = state.ui.photoFilterYear || "all";
         const filtered = state.paperPhotos.filter(p => filterYear === "all" || String(p.year) === String(filterYear));
@@ -3074,7 +3069,6 @@
         `;
       }
 
-      /* ================= MEMBER PORTAL ================= */
       function renderMemberPortalContent() {
         const mem = state.members.find(m => m.id === state.session.memberId);
         if (!mem) return `<div class="card">সদস্য প্রোফাইল পাওয়া যায়নি।</div>`;
@@ -3114,7 +3108,6 @@
           ${renderRunningMonthDatabaseCard(false, mem)}
           ${renderQuadrantMasterCard(false)}
 
-          <!-- Mandatory Gmail & Password Update Box -->
           <div class="card" id="secMemberSelfSecurity" style="border:2px solid ${!hasGmail ? "#dc2626" : "#86efac"};background:${!hasGmail ? "#fef2f2" : "#f0fdf4"};">
             <div class="card-title">
               <span>🔐 পাসওয়ার্ড পরিবর্তন ও বাধ্যতামূলক জিমেইল সেটআপ</span>
@@ -3143,7 +3136,6 @@
 
           ${renderMemberInspectionView(mem, false)}
 
-          <!-- Member Discrepancy Complaint Box -->
           <div class="card" id="secMemberComplaintForm" style="border:1.5px solid #fcd34d;background:#fffdf5;">
             <div class="card-title" style="color:#92400e;">
               <span>📩 তথ্যে অসংগতি অভিযোগ পাঠান (এডমিনের নিকট)</span>
@@ -3179,7 +3171,6 @@
         `;
       }
 
-      /* ================= PRINTABLE PDF REPORT ================= */
       function openPdfReportModal() {
         const existing = document.getElementById("pdfModalBackdrop");
         if (existing) existing.remove();
@@ -3386,7 +3377,6 @@
         document.getElementById("btnClosePdfModal").addEventListener("click", () => modal.remove());
       }
 
-      /* ================= EVENT DELEGATION ================= */
       const rootEl = document.getElementById("appRoot");
 
       rootEl.addEventListener("click", function (e) {
@@ -4295,7 +4285,7 @@
     if (!api) return;
 
     if (!api.hasCompleteConfig) {
-      api.setSyncStatus("local", "🟡 লোকাল মোড (apiKey ও appId বসালে লাইভ সিঙ্ক চালু হবে)");
+      api.setSyncStatus("local", "🟡 লোকাল মোড (কনফিগ যাচাই করুন)");
       return;
     }
 
@@ -4331,5 +4321,4 @@
     }
   </script>
 </body>
-</html>
-```
+  </html>
