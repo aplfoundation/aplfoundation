@@ -1188,9 +1188,10 @@
               syncStatus = { mode: "live", label: "🟢 লাইভ ক্লাউড সিঙ্ক সক্রিয়" };
               updateSyncBadgeDOM();
             })
-            .catch(() => {
-              syncStatus = { mode: "local", label: "🟡 লোকাল মোড (ক্লাউড সংযোগ যাচাই করুন)" };
+            .catch((err) => {
+              syncStatus = { mode: "local", label: "🟡 সিঙ্ক এরর: " + (err && err.code ? err.code : "size/network") };
               updateSyncBadgeDOM();
+              showToast("⚠️ ক্লাউডে সেভ হয়নি (" + (err && err.code ? err.code : "চেক করুন") + ")");
             });
         }
       }
@@ -4295,11 +4296,22 @@
       const docRef = doc(db, "aplfoundation_public", "main_state");
       api.registerFirestore(db, docRef, setDoc);
 
+      const localSnap = api.getSharedSnapshot();
       const initialSnap = await getDoc(docRef);
+
       if (initialSnap.exists()) {
-        api.applyCloudData(initialSnap.data());
+        const cloudData = initialSnap.data() || {};
+        const cloudTime = Number(cloudData.updatedAtMs || 0);
+        const localTime = Number(localSnap.updatedAtMs || 0);
+
+        if (localTime > cloudTime && localTime > 0) {
+          await setDoc(docRef, localSnap, { merge: false });
+          api.applyCloudData(localSnap);
+        } else {
+          api.applyCloudData(cloudData);
+        }
       } else {
-        await setDoc(docRef, api.getSharedSnapshot());
+        await setDoc(docRef, localSnap, { merge: false });
       }
 
       api.setSyncStatus("live", "🟢 লাইভ ক্লাউড সিঙ্ক সক্রিয়");
@@ -4307,17 +4319,21 @@
       onSnapshot(
         docRef,
         (snap) => {
-          if (snap.exists()) {
-            api.applyCloudData(snap.data());
-            api.setSyncStatus("live", "🟢 লাইভ ক্লাউড সিঙ্ক সক্রিয়");
+          if (!snap.exists()) return;
+          const incoming = snap.data() || {};
+          const currentLocalTime = Number(api.getSharedSnapshot().updatedAtMs || 0);
+          const incomingTime = Number(incoming.updatedAtMs || 0);
+          if (incomingTime >= currentLocalTime) {
+            api.applyCloudData(incoming);
           }
+          api.setSyncStatus("live", "🟢 লাইভ ক্লাউড সিঙ্ক সক্রিয়");
         },
-        () => {
-          api.setSyncStatus("local", "🟡 লোকাল মোড (Firestore Rules/নেটওয়ার্ক চেক করুন)");
+        (err) => {
+          api.setSyncStatus("local", "🟡 সিঙ্ক এরর: " + (err && err.code ? err.code : "permission"));
         }
       );
     } catch (err) {
-      api.setSyncStatus("local", "🟡 লোকাল মোড (ক্লাউড সংযোগ বিচ্ছিন্ন)");
+      api.setSyncStatus("local", "🟡 সংযোগ ব্যর্থ: " + (err && err.code ? err.code : "network"));
     }
   </script>
 </body>
